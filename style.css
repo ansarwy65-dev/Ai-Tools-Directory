@@ -980,6 +980,52 @@ body.foot b {
   border-color: #dc2626;
 }
 
+.auth-sep {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.auth-sep::before,
+.auth-sep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.btn-google {
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--border);
+}
+
+.btn-google:hover {
+  background: #f8fafc;
+  color: var(--ink);
+  border-color: #cbd5e1;
+}
+
+.g-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  place-items: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, .48);
+}
+
+.g-dialog {
+  width: 100%;
+  max-width: 390px;
+}
+
 
 /* =====================================================================
    13. admin.html                               (Panel Kontrol Admin)

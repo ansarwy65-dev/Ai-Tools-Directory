@@ -34,6 +34,21 @@ function loginUser(username, password) {
   return session;
 }
 
+// Login simulasi akun Google (untuk website statis tanpa backend)
+function loginGoogle(nama, email) {
+  const cleanEmail = email.trim().toLowerCase();
+  const cleanName = (nama || cleanEmail.split("@")[0]).trim();
+  const session = {
+    username: cleanEmail,
+    nama: cleanName,
+    role: "user",
+    provider: "Google",
+    loginAt: new Date().toLocaleString("id-ID")
+  };
+  localStorage.setItem(KEY_SESSION, JSON.stringify(session));
+  return session;
+}
+
 // Hapus sesi saat logout
 function logoutUser() {
   localStorage.removeItem(KEY_SESSION);

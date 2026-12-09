@@ -20,7 +20,7 @@
       <form id="fLogin">
         <div class="field">
           <label for="user">Username</label>
-          <input id="user" required autocomplete="username" placeholder="Masukkan username">
+          <input id="user" required autocomplete="username" placeholder="Masukkan username (contoh: admin)">
         </div>
         <div class="field">
           <label for="pass">Password</label>
@@ -30,6 +30,31 @@
           </div>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px">Masuk Sekarang &rarr;</button>
+      </form>
+
+      <div class="auth-sep"><span>atau</span></div>
+
+      <button type="button" class="btn btn-google" id="btnGoogle">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
+        </svg>
+        <span>Masuk dengan Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal pilihan akun Google -->
+  <div id="gModal" class="g-modal" style="display:none" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <div class="box g-dialog">
+      <div class="section-top" style="margin-bottom:10px">
+        <h2 id="gTitle" style="font-size:1.1rem">Pilih Akun Google</h2>
+        <button type="button" class="btn-sm" id="gClose">Tutup</button>
+      </div>
+      <p style="font-size:.84rem;margin-bottom:12px">Masuk cepat ke AI Tools Directory menggunakan akun Google Anda.</p>
+      <form id="fGoogle">
+        <div class="field"><label for="gNama">Nama</label><input id="gNama" required value="Ansar Welay" placeholder="Nama lengkap"></div>
+        <div class="field"><label for="gEmail">Email Google</label><input id="gEmail" type="email" required value="ansarwy65@gmail.com" placeholder="nama@gmail.com"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Lanjutkan dengan Google</button>
       </form>
     </div>
   </div>
@@ -95,6 +120,21 @@
         location.href = "index.html?page=" + encodeURIComponent(tujuan);
       } else {
         location.href = tujuan;
+      }
+    };
+
+    // Modal & proses login Google
+    $("btnGoogle").onclick = () => { $("gModal").style.display = "grid"; $("gEmail").focus(); };
+    $("gClose").onclick = () => { $("gModal").style.display = "none"; };
+    $("gModal").onclick = e => { if (e.target === $("gModal")) $("gModal").style.display = "none"; };
+    $("fGoogle").onsubmit = e => {
+      e.preventDefault();
+      loginGoogle($("gNama").value, $("gEmail").value);
+      syncFrames("home.html");
+      if (window.self === window.top) {
+        location.href = "index.html?page=home.html";
+      } else {
+        location.href = "home.html";
       }
     };
   </script>
