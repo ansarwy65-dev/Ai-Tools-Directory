@@ -431,12 +431,38 @@ body.foot b {
 
 /* --- Banner utama --- */
 .hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
   padding: 34px 32px;
   margin-bottom: 22px;
   border-radius: 20px;
   color: #fff;
-  background: radial-gradient(circle at 88% 15%, rgba(99,102,241,.38), transparent 45%), linear-gradient(135deg, #0c1428, #172445 60%, #243063);
+  background: linear-gradient(135deg, rgba(12,20,40,.88), rgba(23,36,69,.78) 60%, rgba(36,48,99,.72)), url('logo/hero-ai.jpg') center/cover no-repeat;
   box-shadow: 0 18px 40px rgba(15,23,42,.14);
+}
+
+.hero-content {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.hero-media {
+  flex: 0 0 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-media img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 14px 32px rgba(0,0,0,.35);
+  object-fit: cover;
 }
 
 /* Menimpa .eyebrow bawaan agar cocok di latar gelap */
@@ -844,7 +870,8 @@ body.foot b {
 
 @media (max-width: 680px) {
   body.page { padding: 18px 16px 32px; }
-  .hero { padding: 24px 20px; }          /* home.html */
+  .hero { flex-direction: column; text-align: left; padding: 24px 20px; }          /* home.html */
+  .hero-media { flex: 0 0 auto; width: 100%; max-width: 240px; }
   .admin-form { grid-template-columns: 1fr; }
 }
 
