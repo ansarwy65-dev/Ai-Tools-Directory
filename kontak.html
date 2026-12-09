@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak</title>
+  <!-- Menghubungkan ke style.css: semua class (page, wrap, box, dll.) diatur di file ini -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- class="page": gaya dasar halaman (latar, font, jarak) dari style.css -->
+<body class="page">
+  <!-- .wrap: pembungkus utama agar konten rapi dan tidak melebar penuh -->
+  <div class="wrap">
+
+    <!-- JUDUL HALAMAN -->
+    <header class="page-head">
+      <!-- .eyebrow: label kecil di atas judul; .dot adalah titik hiasan di depannya -->
+      <div class="eyebrow"><span class="dot"></span> Informasi & Pesan</div>
+      <h1>Kontak</h1>
+      <!-- Kalimat pengantar: menjelaskan tujuan halaman ini -->
+      <p>Hubungi kami untuk saran penambahan AI tools atau pertanyaan seputar website ini.</p>
+    </header>
+
+    <!-- .two-col: tata letak 2 kolom (kiri: detail kontak, kanan: formulir) -->
+    <div class="two-col">
+
+      <!-- KOLOM KIRI: kartu detail kontak (hanya menampilkan info, tidak bisa diisi) -->
+      <section class="box">
+        <h2>Detail Kontak</h2>
+        <div class="info-list">
+          <div class="info-item"><small>Nama</small><strong>Ansar Welay</strong></div>
+          <div class="info-item"><small>Kampus</small><strong>Universitas Pamulang</strong></div>
+          <div class="info-item"><small>Email</small><strong>ansarwy65@gmail.com</strong></div>
+          <div class="info-item"><small>Telepon</small><strong>082198615170</strong></div>
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: formulir pesan singkat -->
+      <section class="box">
+        <h2>Kirim Pesan</h2>
+        <!-- id="fKontak": dipakai JavaScript di bawah untuk menangkap saat form dikirim -->
+        <form id="fKontak" style="margin-top:14px">
+          <div class="field"><label for="nama">Nama Lengkap</label><input id="nama" required placeholder="Masukkan nama Anda"></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="nama@email.com"></div>
+          <div class="field"><label for="pesan">Pesan</label><textarea id="pesan" required placeholder="Tulis pesan atau saran tools AI..."></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%">Kirim Pesan</button>
+          <div id="ok" class="ok-msg">Terima kasih! Pesan Anda telah dicatat dan masuk ke Panel Admin.</div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <!-- data.js menyediakan addMessage() agar pesan tersimpan dan terbaca di admin.html -->
+  <script src="data.js"></script>
+  <script>
+    document.getElementById("fKontak").onsubmit = e => {
+      e.preventDefault();
+      addMessage(
+        document.getElementById("nama").value.trim(),
+        document.getElementById("email").value.trim(),
+        document.getElementById("pesan").value.trim()
+      );
+      document.getElementById("ok").style.display = "block";
+      e.target.reset();
+    };
+  </script>
+</body>
+</html>

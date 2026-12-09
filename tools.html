@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="eyebrow"><span class="dot"></span> Katalog Terkurasi</div>
+      <h1>Direktori Tools AI</h1>
+      <p>Cari berdasarkan nama, deskripsi, atau pilih kategori di bawah ini.</p>
+    </header>
+
+    <!-- Kolom pencarian & tombol filter -->
+    <section class="box">
+      <input type="search" id="q" class="search" placeholder="Cari nama atau deskripsi tools..." aria-label="Cari tools AI">
+      <div class="filters" id="kat"></div>
+    </section>
+
+    <div class="meta-bar">
+      <span id="info"></span>
+      <span id="labelKat"></span>
+    </div>
+
+    <!-- Daftar kartu tools -->
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <!-- data.js: menyediakan getTools(), esc(), safeUrl() -->
+  <script src="data.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const semuaTools = getTools();
+    const daftarKat = ["Semua", ...new Set(semuaTools.map(t => t.k))];
+    const paramKat = new URLSearchParams(location.search).get("kat");
+    let kat = daftarKat.includes(paramKat) ? paramKat : "Semua";
+
+    function resetFilter() {
+      kat = "Semua";
+      $("q").value = "";
+      tampil();
+    }
+
+    function tampil() {
+      const cari = $("q").value.trim().toLowerCase();
+      const hasil = semuaTools.filter(t =>
+        (kat === "Semua" || t.k === kat) &&
+        (t.n + " " + t.d + " " + t.k).toLowerCase().includes(cari)
+      );
+
+      $("info").textContent = `Menampilkan ${hasil.length} dari ${semuaTools.length} tools`;
+      $("labelKat").textContent = "Kategori: " + kat;
+
+      $("grid").innerHTML = hasil.length
+        ? hasil.map(t => `
+          <article class="box card">
+            <div class="card-top">
+              <img class="tool-logo" src="${esc(t.l)}" alt="Logo ${esc(t.n)}" onerror="this.onerror=null;this.src='logo/avatar.svg'">
+              <span class="tag tag-${esc(t.k.toLowerCase())}">${esc(t.k)}</span>
+            </div>
+            <h3>${esc(t.n)}</h3>
+            <p>${esc(t.d)}</p>
+            <a class="card-link" href="${esc(safeUrl(t.u))}" target="_blank" rel="noopener noreferrer">
+              <span>Kunjungi ${esc(t.n)}</span><span>&#8599;</span>
+            </a>
+          </article>`).join("")
+        : `<div class="box empty"><h3>Tidak ada hasil</h3><p>Coba kata kunci atau kategori lain.</p><button class="btn" onclick="resetFilter()">Reset Pencarian</button></div>`;
+
+      document.querySelectorAll("#kat button").forEach(b => b.classList.toggle("on", b.textContent === kat));
+    }
+
+    $("kat").innerHTML = daftarKat.map(k => `<button type="button" class="fbtn">${esc(k)}</button>`).join("");
+    $("kat").onclick = e => { if (e.target.tagName === "BUTTON") { kat = e.target.textContent; tampil(); } };
+    $("q").oninput = tampil;
+    tampil();
+  </script>
+</body>
+</html>

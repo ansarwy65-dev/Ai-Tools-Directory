@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout — AI Tools Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="wrap auth-wrap">
+    <div class="box auth-card" id="boxStatus" style="text-align:center"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const box = document.getElementById("boxStatus");
+    const sesi = getSession();
+
+    // Tampilkan layar konfirmasi jika masih login, atau pesan sukses jika sudah keluar
+    function tampilKonfirmasi(s) {
+      box.innerHTML = `
+        <div class="eyebrow"><span class="dot"></span> Konfirmasi Sesi</div>
+        <h1 style="font-size:1.65rem;margin-bottom:8px">Keluar dari Akun?</h1>
+        <p>Anda saat ini login sebagai <b>${esc(s.nama)}</b> (<span class="tag">${esc(s.role)}</span>).</p>
+        <p style="font-size:.86rem">Sesi masuk Anda pada ${esc(s.loginAt)} akan diakhiri.</p>
+        <div class="actions" style="justify-content:center;margin-top:20px">
+          <button type="button" class="btn btn-danger" id="btnKeluar">Ya, Logout Sekarang</button>
+          <a class="btn" href="${s.role === 'admin' ? 'admin.html' : 'home.html'}" onclick="syncFrames('${s.role === 'admin' ? 'admin.html' : 'home.html'}')">Batal</a>
+        </div>`;
+      document.getElementById("btnKeluar").onclick = prosesLogout;
+    }
+
+    function prosesLogout() {
+      logoutUser();
+      syncFrames("logout.html");
+      tampilSukses("Anda telah berhasil logout dan sesi telah dibersihkan.");
+    }
+
+    function tampilSukses(pesan) {
+      box.innerHTML = `
+        <div class="eyebrow" style="background:#ecfdf5;color:#065f46"><span class="dot"></span> Sesi Berakhir</div>
+        <h1 style="font-size:1.65rem;margin-bottom:8px">Berhasil Logout</h1>
+        <p>${pesan}</p>
+        <div class="actions" style="justify-content:center;margin-top:20px">
+          <a class="btn btn-primary" href="login.html" onclick="syncFrames('login.html')">Login Kembali</a>
+          <a class="btn" href="home.html" onclick="syncFrames('home.html')">Ke Halaman Utama</a>
+        </div>`;
+    }
+
+    if (sesi) {
+      tampilKonfirmasi(sesi);
+    } else {
+      tampilSukses("Saat ini tidak ada sesi login yang aktif.");
+    }
+  </script>
+</body>
+</html>

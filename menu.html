@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+  <div class="menu-title">Navigasi</div>
+  <ul class="menu-list" id="nav"></ul>
+
+  <div class="menu-title" style="margin-top:16px">Akun &amp; Kelola</div>
+  <ul class="menu-list" id="navAuth"></ul>
+
+  <div class="menu-tip" id="menuTip">
+    <b>Tips Eksplorasi</b>
+    Gunakan pencarian dan filter kategori di Direktori AI untuk menemukan tools dengan cepat.
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    let currentHref = "home.html";
+
+    // Render ulang daftar menu berdasarkan status login
+    function refreshMenu() {
+      const sesi = getSession();
+
+      document.getElementById("nav").innerHTML = `
+        <li><a href="home.html" target="kanan">&#8962; Home</a></li>
+        <li><a href="tools.html" target="kanan">&#9783; Direktori AI</a></li>
+        <li><a href="profil.html" target="kanan">&#9786; Profil</a></li>
+        <li><a href="galeri.html" target="kanan">&#9635; Galeri</a></li>
+        <li><a href="kontak.html" target="kanan">&#9993; Kontak</a></li>`;
+
+      document.getElementById("navAuth").innerHTML = sesi
+        ? `<li><a href="logout.html" target="kanan">&#10162; Logout (${esc(sesi.username)})</a></li>`
+        : `<li><a href="login.html" target="kanan">&#128274; Login</a></li>`;
+
+      document.getElementById("menuTip").innerHTML = sesi
+        ? `<b>Sesi Aktif: ${esc(sesi.nama)}</b>Masuk sebagai <code>${esc(sesi.role)}</code>.`
+        : `<b>Tips Eksplorasi</b>Gunakan pencarian dan filter kategori di Direktori AI untuk menemukan tools dengan cepat.`;
+
+      setActive(currentHref);
+    }
+
+    // Tandai menu yang sedang dibuka sebagai aktif
+    function setActive(href) {
+      currentHref = href || currentHref;
+      document.querySelectorAll(".menu-list a").forEach(a =>
+        a.classList.toggle("active", a.getAttribute("href") === currentHref)
+      );
+    }
+
+    document.body.addEventListener("click", e => {
+      const a = e.target.closest(".menu-list a");
+      if (a) setActive(a.getAttribute("href"));
+    });
+
+    window.setActive = setActive;
+    window.refreshMenu = refreshMenu;
+    refreshMenu();
+  </script>
+</body>
+</html>

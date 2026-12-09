@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Utama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="wrap">
+    <!-- Teks berjalan (marquee) -->
+    <div class="ticker">
+      <span>INFO</span>
+      <marquee behavior="scroll" direction="left" scrollamount="3">
+        Selamat datang di AI Tools Directory — Temukan rekomendasi tools AI terbaik untuk belajar, riset, desain, dan coding.
+      </marquee>
+    </div>
+
+    <!-- Banner utama (Hero) -->
+    <section class="hero">
+      <div class="eyebrow"><span class="dot blink"></span> Teknologi Informatika</div>
+      <h1>Temukan Tools AI yang Tepat</h1>
+      <p>Cari tools AI berdasarkan kategori atau kata kunci, baca deskripsi singkatnya, lalu buka tautan resminya dengan cepat.</p>
+      <div class="actions">
+        <a href="tools.html" class="btn btn-primary" onclick="aktif('tools.html')">Jelajahi Direktori AI &rarr;</a>
+        <a href="galeri.html" class="btn btn-ghost" onclick="aktif('galeri.html')">Lihat Galeri</a>
+      </div>
+    </section>
+
+    <!-- Ringkasan informasi (diisi otomatis dari data.js) -->
+    <section class="stats">
+      <div class="box"><div class="stat-val" id="jmlTools">0 Tools</div><p>Pilihan tools AI populer dan terpercaya.</p></div>
+      <div class="box"><div class="stat-val" id="jmlKat">0 Kategori</div><p id="deskKat">Semua kategori AI terkurasi.</p></div>
+      <div class="box"><div class="stat-val">Pencarian Instan</div><p>Saring tools langsung tanpa memuat ulang halaman.</p></div>
+    </section>
+
+    <!-- Daftar kategori -->
+    <section class="box">
+      <h3>Kategori Populer</h3>
+      <div class="chips" id="katChips"></div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    const aktif = p => { try { parent.frames.kiri.setActive(p); } catch {} };
+    const tools = getTools();
+    const kategori = [...new Set(tools.map(t => t.k))];
+
+    document.getElementById("jmlTools").textContent = tools.length + " Tools";
+    document.getElementById("jmlKat").textContent = kategori.length + " Kategori";
+    if (kategori.length) {
+      document.getElementById("deskKat").textContent = kategori.join(", ") + ".";
+    }
+    document.getElementById("katChips").innerHTML = kategori.map(k =>
+      `<a class="chip" href="tools.html?kat=${encodeURIComponent(k)}" onclick="aktif('tools.html')">${esc(k)}</a>`
+    ).join("");
+  </script>
+</body>
+</html>

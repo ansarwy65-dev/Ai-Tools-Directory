@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Header</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="head">
+  <div class="brand">
+    <div class="brand-icon" aria-hidden="true">&#10022;</div>
+    <div>
+      <h1>AI Tools Directory</h1>
+      <p>Kurasi rekomendasi tools kecerdasan buatan terbaik</p>
+    </div>
+  </div>
+  <div class="head-right" id="headRight"></div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const aktif = p => { try { parent.frames.kiri.setActive(p); } catch {} };
+
+    function refreshHeader() {
+      const jml = getTools().length;
+      const sesi = getSession();
+      const authLinks = sesi
+        ? `<span class="pill-user">${esc(sesi.nama)}</span>
+           <a class="head-btn head-btn-out" href="logout.html" target="kanan" onclick="aktif('logout.html')">Logout</a>`
+        : `<a class="head-btn" href="login.html" target="kanan" onclick="aktif('login.html')">Login</a>`;
+
+      document.getElementById("headRight").innerHTML = `
+        <span class="pill-gold">Kurasi ${jml} AI Tools</span>
+        <a class="head-btn" href="tools.html" target="kanan" onclick="aktif('tools.html')">Direktori &rarr;</a>
+        ${authLinks}`;
+    }
+
+    window.refreshHeader = refreshHeader;
+    refreshHeader();
+  </script>
+</body>
+</html>

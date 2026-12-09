@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Tools Directory</title>
+  <script>
+    // Izinkan membuka halaman tertentu lewat parameter ?page=... (misal dari login standalone)
+    const ALLOWED = ["home.html", "tools.html", "profil.html", "galeri.html", "kontak.html", "login.html", "logout.html", "admin.html"];
+    function muatAwal() {
+      const p = new URLSearchParams(location.search).get("page");
+      if (p && ALLOWED.includes(p)) {
+        try {
+          frames.kanan.location.replace(p);
+          frames.kiri.setActive?.(p);
+        } catch {}
+      }
+    }
+  </script>
+</head>
+
+<!-- Frameset utama: 3 baris (header 84px, konten sisa ruang, footer 44px) -->
+<frameset rows="84,*,44" frameborder="0" border="0" framespacing="0" onload="muatAwal()">
+  <frame src="header.html" name="atas" noresize scrolling="no" marginwidth="0" marginheight="0">
+  <frameset cols="236,*" frameborder="0" border="0" framespacing="0">
+    <frame src="menu.html" name="kiri" noresize marginwidth="0" marginheight="0">
+    <frame src="home.html" name="kanan" marginwidth="0" marginheight="0">
+  </frameset>
+  <frame src="footer.html" name="bawah" noresize scrolling="no" marginwidth="0" marginheight="0">
+</frameset>
+</html>

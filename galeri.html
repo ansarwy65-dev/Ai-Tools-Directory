@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <div class="eyebrow"><span class="dot"></span> Etalase Logo</div>
+      <h1>Galeri AI Tools</h1>
+      <p>Kumpulan logo resmi seluruh tools AI yang terdaftar di dalam direktori.</p>
+    </header>
+
+    <!-- Menampilkan logo asli semua tools dari data.js -->
+    <div class="grid" id="galeri"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    document.getElementById("galeri").innerHTML = getTools().map(t => `
+      <a class="box gal-card" href="${esc(safeUrl(t.u))}" target="_blank" rel="noopener noreferrer">
+        <div class="gal-stage">
+          <div class="gal-logo-box">
+            <img src="${esc(t.l)}" alt="Logo ${esc(t.n)}" onerror="this.onerror=null;this.src='logo/avatar.svg'">
+          </div>
+        </div>
+        <div class="gal-cap">
+          <h3>${esc(t.n)}</h3>
+          <span class="tag tag-${esc(t.k.toLowerCase())}">${esc(t.k)}</span>
+        </div>
+      </a>`).join("");
+  </script>
+</body>
+</html>

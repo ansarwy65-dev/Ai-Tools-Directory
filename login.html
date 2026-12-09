@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AI Tools Directory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+  <div class="wrap auth-wrap">
+    <div class="box auth-card">
+      <div class="eyebrow"><span class="dot"></span> Autentikasi Akun</div>
+      <h1 style="font-size:1.75rem;margin-bottom:6px">Masuk ke Sistem</h1>
+      <p>Silakan login untuk mengakses fitur anggota atau mengelola data di Panel Admin.</p>
+
+      <!-- Pemberitahuan jika diarahkan dari halaman terproteksi / sudah login -->
+      <div id="infoBox" class="note" style="display:none;margin-bottom:16px"></div>
+      <div id="errBox" class="err-msg" role="alert"></div>
+
+      <form id="fLogin">
+        <div class="field">
+          <label for="user">Username</label>
+          <input id="user" required autocomplete="username" placeholder="Masukkan username">
+        </div>
+        <div class="field">
+          <label for="pass">Password</label>
+          <div class="pass-wrap">
+            <input id="pass" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+            <button type="button" class="pass-toggle" id="togglePass" aria-label="Tampilkan password">Lihat</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px">Masuk Sekarang &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(location.search);
+    const next = params.get("next");
+
+    // Jika dibuka dari admin.html tanpa login admin
+    if (params.get("reason") === "admin") {
+      $("infoBox").textContent = "Akses dibatasi: Silakan login dengan akun Admin terlebih dahulu untuk membuka Panel Admin.";
+      $("infoBox").style.display = "block";
+    }
+
+    // Jika sudah login, tampilkan status sesi aktif
+    const sesi = getSession();
+    if (sesi && params.get("reason") !== "admin") {
+      $("infoBox").innerHTML = `Anda sedang login sebagai <b>${esc(sesi.nama)}</b> (${esc(sesi.role)}). ` +
+        `<a href="${sesi.role === 'admin' ? 'admin.html' : 'home.html'}">Lanjut ke ${sesi.role === 'admin' ? 'Panel Admin' : 'Beranda'}</a> atau <a href="logout.html">Logout</a>.`;
+      $("infoBox").style.display = "block";
+    }
+
+    // Tombol lihat/sembunyikan password
+    $("togglePass").onclick = () => {
+      const show = $("pass").type === "password";
+      $("pass").type = show ? "text" : "password";
+      $("togglePass").textContent = show ? "Tutup" : "Lihat";
+    };
+
+    // Isi otomatis akun demo
+    function isiDemo(u, p) {
+      $("user").value = u;
+      $("pass").value = p;
+      $("errBox").style.display = "none";
+      $("user").focus();
+    }
+    window.isiDemo = isiDemo;
+
+    // Proses form login
+    $("fLogin").onsubmit = e => {
+      e.preventDefault();
+      $("errBox").style.display = "none";
+
+      const hasil = loginUser($("user").value, $("pass").value);
+      if (!hasil) {
+        $("errBox").textContent = "Username atau password salah. Silakan cek kembali.";
+        $("errBox").style.display = "block";
+        return;
+      }
+
+      // Tentukan halaman tujuan setelah berhasil login
+      const tujuan = (next === "admin.html" && hasil.role === "admin")
+        ? "admin.html"
+        : (hasil.role === "admin" ? "admin.html" : "home.html");
+
+      syncFrames(tujuan);
+
+      // Jika login.html dibuka langsung di luar frameset, arahkan ke index.html
+      if (window.self === window.top) {
+        location.href = "index.html?page=" + encodeURIComponent(tujuan);
+      } else {
+        location.href = tujuan;
+      }
+    };
+  </script>
+</body>
+</html>
